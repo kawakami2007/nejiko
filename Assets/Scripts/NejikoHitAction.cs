@@ -1,5 +1,6 @@
 using System.Threading;
 using UnityEngine;
+using System.Collections;
 
 public class NejikoHitAction : MonoBehaviour
 {
@@ -34,14 +35,37 @@ public class NejikoHitAction : MonoBehaviour
         nejikoData.Damege();
         Destroy(other.gameObject);
         lifeView.LifetDamagerView(nejikoData.GetNejikoLife());
+        Destroy(other.gameObject);
+        nejikoData.NejikoMoveStateChange();
+        StartCoroutine("NejikoStan");
     }
-    
 
-    
-    void Start()
+    private IEnumerator NejikoStan()
     {
-        
+        yield return new WaitForSeconds(3f);
+        nejikoData.NejikoMoveStateChange();
     }
+    /*
+    private void Start()
+    {
+        Test();
+        StartCoroutine("IEnumTest");
+        Test();
+
+    }
+
+    void Test()
+    {
+        Debug.Log("メゾットが呼ばれたよ");
+    }
+    
+    IEnumerator IEnumTest()
+    {
+        yield return new WaitForSeconds(5f);
+        Debug.Log("コルーチンが呼ばれたよ");
+    }
+    */
+    
 
     // Update is called once per frame
     

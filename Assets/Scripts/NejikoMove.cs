@@ -39,6 +39,12 @@ public class NejikoMove : MonoBehaviour
     // データ型 = void(戻り値が無い時のメソッドのデータ型)
     void Update()
     {
+        if (nejikoData.GetIsNejikoMove() == false)
+        {
+            Debug.Log("止まったよ");
+            return;
+        }
+
         // 1mをmoveSpeed秒で移動するための移動量を計算
         float movePower = Time.deltaTime * moveSpeed;
         /*
@@ -55,20 +61,19 @@ public class NejikoMove : MonoBehaviour
         // Time.deltaTimeを使うとスペックに関係なく移動量を一定に出来る
         // Vector3 ( X, Y, Z)*/
         transform.Translate(0,0,movePower);
-        
+
 
         // アニメーションの遷移
-        if(movePower > 0)
+        if (movePower > 0)
         {
-            // コード上から走るアニメーションに遷移させる条件を満たす
-            GetComponent<Animator>().SetBool("run", true);
+            NejikoData.GetNejikoAnimator().RunStatAnimation();
         }else
         {
-            GetComponent<Animator>().SetBool("run", false);
+            NejikoData.GetNejikoAnimator().RunStopAnimation();
         }
 
         // プレイヤーがキー入力をしていない場合
-        if(playerInput.inputMove.x == 0)
+        if (playerInput.inputMove.x == 0)
         {
             isMoveKeyInput = false;
         }
